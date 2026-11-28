@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>NEXRAM — Private rooms for friends</title>
+  <meta name="description" content="NEXRAM is a private, no-signup messaging app for small groups of friends. Share a room code, chat, and send photos." />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#0f1015" id="themeColorMeta" />
+
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+  <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="NEXRAM" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ===================== Icon sprite ===================== -->
+  <svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8Z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m11 19-7-7 7-7"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24" fill="currentColor"><path d="M3.4 20.4 21.6 12a.4.4 0 0 0 0-.7L3.4 2.9a.5.5 0 0 0-.7.6l2.6 7.3 9.3 1.6-9.3 1.6-2.6 7.3a.5.5 0 0 0 .7.5Z"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="m3.5 17.5 4.7-4.4a2 2 0 0 1 2.7 0l3 2.8 2-1.8a2 2 0 0 1 2.6 0l2 1.8"/></symbol>
+    <symbol id="i-smile" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8.2 14.2a4.4 4.4 0 0 0 7.6 0"/><path d="M9 9.5h.01M15 9.5h.01"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13.5a4.5 4.5 0 0 0 6.4 0l2.4-2.4a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10.5a4.5 4.5 0 0 0-6.4 0l-2.4 2.4a4.5 4.5 0 0 0 6.4 6.4l1-1"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><path d="M12 7.6h.01"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-reply" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7 4 12l5 5"/><path d="M4 12h9a7 7 0 0 1 7 7v1"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.4"/><path d="M2.8 20a6.2 6.2 0 0 1 12.4 0"/><path d="M16.4 5.2a3.4 3.4 0 0 1 0 6.2"/><path d="M17.6 14.4A5.4 5.4 0 0 1 21.4 20"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5.5A2.5 2.5 0 0 1 3 18.5v-13A2.5 2.5 0 0 1 5.5 3H9"/><path d="m16 8 4 4-4 4"/><path d="M20 12H9"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4.5 4.5L19 6.5"/></symbol>
+    <symbol id="i-dice" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M8.5 8.5h.01M15.5 8.5h.01M8.5 15.5h.01M15.5 15.5h.01M12 12h.01"/></symbol>
+  </svg>
+
+  <!-- ===================== App ===================== -->
+  <div class="app" id="app" data-view="list">
+    <aside class="sidebar" id="sidebar">
+      <header class="sidebar__top">
+        <a class="brand" href="./" aria-label="NEXRAM">
+          <img class="brand__logo" src="icons/icon.svg" alt="" width="38" height="38" />
+          <span class="brand__text">
+            <strong data-i18n="appName">NEXRAM</strong>
+            <small data-i18n="tagline">Private rooms for friends</small>
+          </span>
+        </a>
+        <div class="sidebar__tools">
+          <button class="icon-btn" id="langBtn" type="button" title="Switch language / تغيير اللغة" aria-label="Switch language">
+            <span id="langLabel">ع</span>
+          </button>
+          <button class="icon-btn" id="themeBtn" type="button" title="Toggle theme" aria-label="Toggle theme">
+            <svg class="ico" id="themeIconMoon"><use href="#i-moon"/></svg>
+            <svg class="ico" id="themeIconSun" hidden><use href="#i-sun"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="search">
+        <svg class="ico search__icon" aria-hidden="true"><use href="#i-search"/></svg>
+        <input id="searchInput" type="search" dir="auto" autocomplete="off" spellcheck="false"
+               placeholder="Search rooms and messages" data-i18n-placeholder="searchPlaceholder"
+               aria-label="Search rooms and messages" />
+        <button class="search__clear" id="searchClear" type="button" aria-label="Clear search" hidden>
+          <svg class="ico"><use href="#i-close"/></svg>
+        </button>
+      </div>
+
+      <div class="rooms" id="roomList"></div>
+
+      <div class="sidebar__bottom">
+        <button class="btn btn--primary btn--block" id="newRoomBtn" type="button">
+          <svg class="ico"><use href="#i-plus"/></svg>
+          <span data-i18n="newRoom">Join / Create Room</span>
+        </button>
+        <p class="sidebar__hint" data-i18n="sidebarHint">Rooms are private. Share an invite link to bring friends in.</p>
+      </div>
+    </aside>
+
+    <main class="chat" id="chatMain">
+      <header class="chat__header" id="chatHeader" hidden>
+        <button class="icon-btn chat__back" id="backBtn" type="button" aria-label="Back to rooms" data-i18n-title="back">
+          <svg class="ico"><use href="#i-back"/></svg>
+        </button>
+        <div class="avatar avatar--room chat__avatar" id="chatAvatar" aria-hidden="true"></div>
+        <div class="chat__meta">
+          <h1 class="chat__title" id="chatTitle" dir="auto">Room</h1>
+          <p class="chat__subtitle" id="chatSubtitle" dir="auto"></p>
+        </div>
+        <button class="icon-btn" id="inviteBtn" type="button" title="Copy invite link" aria-label="Copy invite link">
+          <svg class="ico"><use href="#i-link"/></svg>
+        </button>
+        <button class="icon-btn" id="infoBtn" type="button" title="Room info" aria-label="Room info">
+          <svg class="ico"><use href="#i-info"/></svg>
+        </button>
+      </header>
+
+      <div class="placeholder" id="chatPlaceholder">
+        <img src="icons/icon.svg" alt="" width="86" height="86" />
+        <h2 data-i18n="pickRoom">Pick a room to start</h2>
+        <p data-i18n="pickRoomHint">Your chats stay inside the room code you joined. Invite a friend with the link.</p>
+      </div>
+
+      <div class="feed" id="feed" hidden>
+        <div class="feed__banner" id="searchBanner" hidden>
+          <span id="searchBannerText"></span>
+          <button class="link-btn" id="searchBannerClear" type="button" data-i18n="clear">Clear</button>
+        </div>
+        <div class="feed__inner" id="messages" role="log"></div>
+        <button class="feed__jump" id="jumpBtn" type="button" aria-label="Jump to latest" hidden>
+          <svg class="ico"><use href="#i-chevron-down"/></svg>
+        </button>
+      </div>
+
+      <form class="composer" id="composer" autocomplete="off" hidden>
+        <div class="composer__reply" id="replyBanner" hidden>
+          <svg class="ico composer__reply-icon"><use href="#i-reply"/></svg>
+          <div class="composer__reply-body">
+            <strong id="replyName"></strong>
+            <span id="replyText" dir="auto"></span>
+          </div>
+          <button class="icon-btn icon-btn--sm" id="replyCancel" type="button" aria-label="Cancel reply">
+            <svg class="ico"><use href="#i-close"/></svg>
+          </button>
+        </div>
+
+        <div class="composer__attach" id="attachPreview" hidden>
+          <img id="attachThumb" alt="" />
+          <div class="composer__attach-meta">
+            <strong data-i18n="photo">Photo</strong>
+            <span id="attachMeta"></span>
+          </div>
+          <button class="icon-btn icon-btn--sm" id="attachRemove" type="button" aria-label="Remove photo">
+            <svg class="ico"><use href="#i-close"/></svg>
+          </button>
+        </div>
+
+        <div class="composer__row">
+          <button class="icon-btn" id="emojiBtn" type="button" aria-label="Emoji" aria-expanded="false">
+            <svg class="ico"><use href="#i-smile"/></svg>
+          </button>
+          <label class="composer__input" for="input">
+            <textarea id="input" rows="1" dir="auto" maxlength="4000"
+                      placeholder="Message" data-i18n-placeholder="messagePlaceholder"
+                      aria-label="Message"></textarea>
+          </label>
+          <button class="icon-btn" id="attachBtn" type="button" aria-label="Attach photo">
+            <svg class="ico"><use href="#i-image"/></svg>
+          </button>
+          <button class="send-btn" id="sendBtn" type="submit" aria-label="Send" disabled>
+            <svg class="ico"><use href="#i-send"/></svg>
+          </button>
+        </div>
+        <input type="file" id="fileInput" accept="image/*" hidden />
+      </form>
+
+      <div class="emoji-picker" id="emojiPicker" hidden role="dialog" aria-label="Emoji"></div>
+      <div class="drop-overlay" id="dropOverlay" hidden>
+        <div class="drop-overlay__card">
+          <svg class="ico ico--lg"><use href="#i-image"/></svg>
+          <strong data-i18n="dropToSend">Drop the photo to send</strong>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ===================== Welcome / identity ===================== -->
+  <div class="modal" id="onboardingModal" hidden role="dialog" aria-modal="true" aria-labelledby="onboardingTitle">
+    <div class="modal__card modal__card--welcome">
+      <div class="welcome__hero">
+        <img src="icons/icon.svg" alt="" width="74" height="74" />
+        <h1 id="onboardingTitle" data-i18n="welcomeTitle">Welcome to NEXRAM</h1>
+        <p data-i18n="welcomeSub">No phone number, no password. Pick a name and a room code and you are in.</p>
+      </div>
+      <form class="welcome__form" id="onboardingForm" novalidate>
+        <div class="welcome__identity">
+          <div class="avatar avatar--xl" id="onboardAvatar" aria-hidden="true">?</div>
+          <div class="field">
+            <label for="nameInput" data-i18n="nameLabel">Display name</label>
+            <input id="nameInput" type="text" maxlength="40" dir="auto" autocomplete="nickname" required
+                   placeholder="e.g. Layla" data-i18n-placeholder="namePlaceholder" />
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="field__label" data-i18n="colorLabel">Avatar color</span>
+          <div class="swatches" id="colorList" role="radiogroup" aria-label="Avatar color"></div>
+        </div>
+
+        <div class="field">
+          <label for="roomCodeInput" data-i18n="roomLabel">Room code</label>
+          <input id="roomCodeInput" type="text" maxlength="40" autocomplete="off" autocapitalize="none"
+                 spellcheck="false" required placeholder="friends-2026" />
+          <p class="field__hint" data-i18n="roomHint">Use the code your friends shared. A new code creates a new room.</p>
+        </div>
+
+        <p class="form-error" id="onboardError" role="alert" hidden></p>
+        <button class="btn btn--primary btn--block" type="submit" id="onboardSubmit" data-i18n="startChatting">Start chatting</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================== Join / create room ===================== -->
+  <div class="modal" id="roomModal" hidden role="dialog" aria-modal="true" aria-labelledby="roomModalTitle">
+    <div class="modal__card">
+      <header class="modal__head">
+        <h2 id="roomModalTitle" data-i18n="newRoom">Join / Create Room</h2>
+        <button class="icon-btn icon-btn--sm" type="button" data-close="roomModal" aria-label="Close">
+          <svg class="ico"><use href="#i-close"/></svg>
+        </button>
+      </header>
+      <form id="roomForm" novalidate>
+        <div class="field">
+          <label for="newCodeInput" data-i18n="roomLabel">Room code</label>
+          <div class="field__row">
+            <input id="newCodeInput" type="text" maxlength="40" autocomplete="off" autocapitalize="none"
+                   spellcheck="false" required placeholder="friends-2026" />
+            <button class="icon-btn icon-btn--outline" id="generateCodeBtn" type="button"
+                    title="Generate a code" aria-label="Generate a code">
+              <svg class="ico"><use href="#i-dice"/></svg>
+            </button>
+          </div>
+          <p class="field__hint" data-i18n="roomHint">Use the code your friends shared. A new code creates a new room.</p>
+        </div>
+        <div class="field">
+          <label for="newNameInput"><span data-i18n="roomNameLabel">Room name</span> <span class="field__optional" data-i18n="optional">(optional)</span></label>
+          <input id="newNameInput" type="text" maxlength="60" dir="auto" autocomplete="off" placeholder="The Usual Suspects" />
+        </div>
+        <p class="form-error" id="roomError" role="alert" hidden></p>
+        <button class="btn btn--primary btn--block" type="submit" id="roomSubmit" data-i18n="joinRoom">Join room</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================== Room info ===================== -->
+  <div class="modal" id="infoModal" hidden role="dialog" aria-modal="true" aria-labelledby="infoTitle">
+    <div class="modal__card">
+      <header class="modal__head">
+        <h2 id="infoTitle" data-i18n="roomInfo">Room info</h2>
+        <button class="icon-btn icon-btn--sm" type="button" data-close="infoModal" aria-label="Close">
+          <svg class="ico"><use href="#i-close"/></svg>
+        </button>
+      </header>
+
+      <div class="info__hero">
+        <div class="avatar avatar--room avatar--xl" id="infoAvatar" aria-hidden="true"></div>
+        <h3 id="infoName" dir="auto"></h3>
+        <p class="info__code" id="infoCode" dir="ltr"></p>
+      </div>
+
+      <div class="field">
+        <label for="inviteInput" data-i18n="inviteLink">Invite link</label>
+        <div class="field__row">
+          <input id="inviteInput" type="text" readonly dir="ltr" />
+          <button class="btn btn--primary btn--sm" id="copyInviteBtn" type="button" data-i18n="copy">Copy</button>
+        </div>
+        <p class="field__hint" data-i18n="inviteHint">Anyone with this link can join the room. Keep it between friends.</p>
+      </div>
+
+      <div class="info__members">
+        <h4>
+          <svg class="ico"><use href="#i-users"/></svg>
+          <span data-i18n="onlineMembers">Online now</span>
+          <span class="count" id="onlineCount">0</span>
+        </h4>
+        <ul id="memberList"></ul>
+      </div>
+
+      <button class="btn btn--ghost btn--danger btn--block" id="leaveBtn" type="button">
+        <svg class="ico"><use href="#i-logout"/></svg>
+        <span data-i18n="leaveRoom">Leave room</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================== Lightbox ===================== -->
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo">
+    <button class="lightbox__close" id="lightboxClose" type="button" aria-label="Close">
+      <svg class="ico"><use href="#i-close"/></svg>
+    </button>
+    <img id="lightboxImg" alt="" />
+    <a class="lightbox__open" id="lightboxOpen" href="#" target="_blank" rel="noopener noreferrer" data-i18n="openOriginal">Open original</a>
+  </div>
+
+  <!-- ===================== Setup notice ===================== -->
+  <div class="setup" id="setupScreen" hidden>
+    <div class="setup__card">
+      <img src="icons/icon.svg" alt="" width="64" height="64" />
+      <h1 data-i18n="setupTitle">Connect your Supabase project</h1>
+      <p data-i18n="setupBody">NEXRAM stores rooms, messages and photos in your own Supabase project. Add two values to config.js to switch it on.</p>
+      <ol class="setup__steps">
+        <li data-i18n="setupStep1">Create a free project at supabase.com.</li>
+        <li data-i18n="setupStep2">Run supabase-setup.sql in the SQL Editor.</li>
+        <li data-i18n="setupStep3">Copy the Project URL and anon key into config.js, then reload.</li>
+      </ol>
+      <a class="btn btn--primary" href="README.md" target="_blank" rel="noopener" data-i18n="setupGuide">Open the setup guide</a>
+      <p class="setup__note" id="setupNote" data-i18n="setupNote">The anon key is designed to be public. Never use your service_role key in this file.</p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
